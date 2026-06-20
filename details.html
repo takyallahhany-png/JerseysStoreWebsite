@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Details — KitStore</title>
+  <link rel="stylesheet" href="newstyles.css">
+</head>
+<body>
+
+
+<nav>
+  <a href="index.html" class="nav-logo">KITSTORE</a>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="reviews.html">Reviews</a>
+    <a href="contact.html">Contact</a>
+  </div>
+</nav>
+
+<div style="padding-top: var(--nav-h);">
+  <div class="product-details">
+
+    <div class="left">
+      <img id="main-image" class="main-img" alt="Product Image">
+      <div id="gallery" class="gallery"></div>
+      <div class="product-tag">NEW KIT</div>
+    </div>
+
+    <div class="right">
+      <a href="index.html" style="font-size:12px; letter-spacing:2px; color:var(--grey); display:block; margin-bottom:32px;">← BACK TO STORE</a>
+
+      <h1 id="title"></h1>
+      <p id="price"></p>
+      <p id="description"></p>
+
+      <h3>Select Size</h3>
+      <div id="sizes" class="sizes"></div>
+
+      <h3 style="margin-top:24px;">Your Info</h3>
+      <input id="customerName" placeholder="Full Name">
+      <input id="address" placeholder="Delivery Address">
+      <input id="phone" placeholder="Phone Number">
+
+      <button onclick="addToCart()" class="order-btn">
+        Order Now →
+      </button>
+    </div>
+
+  </div>
+</div>
+
+<script src="newscript.js"></script>
+</body>
+</html>

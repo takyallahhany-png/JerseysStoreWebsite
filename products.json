@@ -1,0 +1,90 @@
+[
+ 
+  {
+    "id": 1,
+    "name": "Real Madrid Third",
+    "price": 50,
+    "description": "New season kit",
+    "image": "images/realthirdkit.jpeg",
+
+    "images": [
+      "images/belli.jpeg",
+      "images/mbappe.jpeg"
+    ],
+
+    "sizes": ["S", "M", "L", "XL"]
+  },
+   {
+    "id": 2,
+    "name": "BARCELONA AWAY",
+    "price": 50,
+    "description": "New season kit",
+    "image": "images/barcelonaawaykit.jpeg",
+
+    "images": [
+      "images/lamine.jpeg",
+      "images/rapha.jpeg"
+    ],
+
+    "sizes": ["S", "M", "L", "XL"]
+  },
+    {
+    "id": 3,
+    "name": "INTERMILLAN HOME",
+    "price": 50,
+    "description": "New season kit",
+    "image": "images/intermillanhome.jpeg",
+
+    "images": [
+      "images/martinez.jpeg",
+      "images/demarco.jpeg"
+    ],
+
+    "sizes": ["S", "M", "L", "XL"]
+  },
+    {
+    "id": 4,
+    "name": "PSG FIRST",
+    "price": 50,
+    "description": "New season kit",
+    "image": "images/psghome.jpeg",
+
+    "images": [
+      "images/dembele.jpeg",
+      "images/kavarat.jpeg"
+    ],
+
+    "sizes": ["S", "M", "L", "XL"]
+  },
+    {
+    "id": 5,
+    "name": "MANCITY HOME",
+    "price": 50,
+    "description": "New season kit",
+    "image": "images/mancityhome.jpeg",
+
+    "images": [
+      "images/phoden.jpeg",
+      "images/haland.jpeg"
+    ],
+
+    "sizes": ["S", "M", "L", "XL"]
+  },
+    {
+    "id": 6,
+    "name": "ARSENAL HOME",
+    "price": 50,
+    "description": "New season kit",
+    "image": "images/arsenalhome.jpeg",
+
+    "images": [
+      "images/odegard2.jpeg",
+      "images/saka.jpeg"
+    ],
+
+    "sizes": ["S", "M", "L", "XL"]
+  }
+
+
+
+]

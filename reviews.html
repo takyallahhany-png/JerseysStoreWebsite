@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reviews — KitStore</title>
+  <link rel="stylesheet" href="newstyles.css">
+</head>
+<body>
+
+
+<!-- NAV -->
+<nav>
+  <a href="index.html" class="nav-logo">KITSTORE</a>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="reviews.html">Reviews</a>
+    <a href="contact.html">Contact</a>
+  </div>
+</nav>
+
+<div style="padding-top: var(--nav-h);">
+  <div class="reviews-layout">
+
+    <div class="section-header" style="padding: 60px 0 40px;">
+      <h2>Customer Reviews</h2>
+      <div class="line"></div>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Customer</th>
+          <th>Product</th>
+          <th>Review</th>
+        </tr>
+      </thead>
+      <tbody id="reviews-table"></tbody>
+    </table>
+
+    <!-- ADD REVIEW FORM -->
+    <div class="review-form-wrap">
+      <h3>Leave a Review</h3>
+      <form id="product-form" onsubmit="addReview(event)">
+        <div class="form-group">
+          <label>Customer Name</label>
+          <input type="text" id="pname" placeholder="Your name">
+        </div>
+        <div class="form-group">
+          <label>Product Name</label>
+          <input type="text" id="pprice" placeholder="Which jersey?">
+        </div>
+        <div class="form-group">
+          <label>Your Review</label>
+          <input type="text" id="pdesc" placeholder="Share your thoughts...">
+        </div>
+        <button type="submit" style="width:100%; margin-top:8px;">Submit Review →</button>
+      </form>
+    </div>
+
+  </div>
+</div>
+
+<script src="newscript.js"></script>
+</body>
+</html>

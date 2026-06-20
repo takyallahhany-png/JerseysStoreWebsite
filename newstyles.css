@@ -1,0 +1,1091 @@
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:ital,wght@0,300;0,400;0,600;0,700;1,300&family=Barlow+Condensed:wght@400;600;700&display=swap');
+
+:root {
+  --black: #0a0a0a;
+  --dark: #111111;
+  --card-bg: #161616;
+  --border: #222222;
+  --accent: #e8ff00;
+  --accent-dim: rgba(232, 255, 0, 0.12);
+  --red: #ff2d2d;
+  --white: #f5f5f5;
+  --grey: #888888;
+  --light-grey: #2a2a2a;
+  --nav-h: 70px;
+  --radius: 4px;
+  --transition: 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--black);
+  font-family: 'Barlow', sans-serif;
+  color: var(--white);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.035'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 0;
+}
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--dark); }
+::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 2px; }
+
+nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  height: var(--nav-h);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(10, 10, 10, 0.92);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 24px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 48px;
+  align-items: center;
+}
+
+
+.nav-links a {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--grey);
+  text-decoration: none;
+  position: relative;
+  transition: color var(--transition);
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--accent);
+  transition: width var(--transition);
+}
+
+.nav-links a:hover {
+  color: var(--white);
+}
+
+.nav-links a:hover::after {
+  width: 100%;
+}
+
+/* LOGO */
+.nav-logo {
+  position: absolute;
+  left: 24px;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 22px;
+  letter-spacing: 3px;
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.page-content {
+  padding-top: var(--nav-h);
+  position: relative;
+  z-index: 1;
+ 
+}
+
+.hero {
+  min-height: calc(100vh - var(--nav-h));
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 80px 24px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: 'FOOTBALL';
+  position: absolute;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(120px, 20vw, 280px);
+  color: rgba(255,255,255,0.025);
+  letter-spacing: 20px;
+  pointer-events: none;
+  white-space: nowrap;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.hero-eyebrow {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 24px;
+  animation: fadeUp 0.8s ease both;
+}
+
+.hero h1 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(56px, 10vw, 120px);
+  line-height: 0.9;
+  letter-spacing: 4px;
+  color: var(--white);
+  margin-bottom: 24px;
+  animation: fadeUp 0.8s 0.15s ease both;
+}
+
+.hero h1 span {
+  color: var(--accent);
+  display: block;
+}
+
+.hero-sub {
+  font-size: 16px;
+  font-weight: 300;
+  color: var(--grey);
+  max-width: 500px;
+  line-height: 1.7;
+  margin-bottom: 48px;
+  animation: fadeUp 0.8s 0.3s ease both;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  justify-content: center;
+  animation: fadeUp 0.8s 0.45s ease both;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+button, .btn {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 14px 32px;
+  border: none;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: all var(--transition);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+}
+
+.btn-primary, button {
+  background: var(--accent);
+  color: var(--black);
+}
+
+.btn-primary:hover, button:hover {
+  background: var(--white);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(232, 255, 0, 0.3);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--white);
+  border: 1px solid var(--border);
+}
+
+.btn-outline:hover {
+  border-color: var(--white);
+  background: transparent;
+  transform: translateY(-2px);
+}
+
+
+.section-header {
+  display: flex;
+  align-items: baseline;
+  gap: 20px;
+  padding: 60px 32px 32px;
+}
+
+.section-header h2 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(36px, 5vw, 56px);
+  letter-spacing: 3px;
+  color: var(--white);
+  text-align: left;
+  margin: 0;
+}
+
+.section-header .line {
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+.section-header .count {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 13px;
+  letter-spacing: 2px;
+  color: var(--grey);
+}
+
+h1 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(40px, 6vw, 72px);
+  letter-spacing: 4px;
+  color: var(--white);
+  text-align: center;
+  padding: 60px 24px 12px;
+}
+
+h2 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 36px;
+  letter-spacing: 3px;
+  color: var(--white);
+  text-align: center;
+  margin-top: 30px;
+}
+
+p {
+  color: var(--grey);
+  font-size: 16px;
+  line-height: 1.7;
+  text-align: center;
+  font-weight: 300;
+}
+
+.products-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 2px;
+  padding: 2px;
+}
+
+.product {
+  background: var(--card-bg);
+  cursor: pointer;
+  overflow: hidden;
+  position: relative;
+  aspect-ratio: 3/4;
+  display: flex;
+  flex-direction: column;
+  transition: all var(--transition);
+}
+
+.product::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.2) 50%, transparent 100%);
+  pointer-events: none;
+}
+
+.product img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 0;
+  transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.product:hover img {
+  transform: scale(1.06);
+}
+
+.product-info {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 24px;
+  z-index: 1;
+  transform: translateY(8px);
+  transition: transform var(--transition);
+}
+
+.product:hover .product-info {
+  transform: translateY(0);
+}
+
+.product-info h3 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 22px;
+  letter-spacing: 2px;
+  color: var(--white);
+  margin-bottom: 4px;
+}
+
+.product-info p, .product h3, .product p {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  color: var(--accent);
+  text-align: left;
+  margin: 0;
+}
+
+.product h3 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 22px;
+  letter-spacing: 2px;
+  color: var(--white);
+  margin-top: 0;
+}
+
+.product-tag {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background: var(--accent);
+  color: var(--black);
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  padding: 4px 10px;
+  z-index: 1;
+}
+
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 600;
+  letter-spacing: 1px;
+  transition: color var(--transition);
+}
+
+a:hover {
+  color: var(--white);
+}
+
+.link-row {
+  display: flex;
+  justify-content: center;
+  gap: 32px;
+  padding: 40px 24px;
+  border-top: 1px solid var(--border);
+  margin-top: 60px;
+}
+
+.contact-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  min-height: calc(100vh - var(--nav-h));
+}
+
+.contact-left {
+  padding: 80px 60px;
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.contact-left h2 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(40px, 5vw, 72px);
+  letter-spacing: 4px;
+  line-height: 0.9;
+  color: var(--white);
+  text-align: left;
+  margin: 0 0 24px;
+}
+
+.contact-left h2 span {
+  color: var(--accent);
+  display: block;
+}
+
+.contact-left p {
+  font-size: 15px;
+  color: var(--grey);
+  text-align: left;
+  max-width: 380px;
+  line-height: 1.8;
+}
+
+.contact-right {
+  padding: 80px 60px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+form {
+  width: 100%;
+  max-width: 480px;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.form-group {
+  margin-bottom: 24px;
+}
+
+form label, .form-group label {
+  display: block;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--grey);
+  margin-bottom: 8px;
+}
+
+input, textarea {
+  width: 100%;
+  padding: 14px 16px;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--white);
+  font-family: 'Barlow', sans-serif;
+  font-size: 15px;
+  outline: none;
+  transition: border-color var(--transition);
+  resize: none;
+}
+
+input:focus, textarea:focus {
+  border-color: var(--accent);
+}
+
+input::placeholder, textarea::placeholder {
+  color: #444;
+}
+
+.error {
+  display: block;
+  color: var(--red);
+  font-size: 12px;
+  font-family: 'Barlow Condensed', sans-serif;
+  letter-spacing: 1px;
+  margin-top: 6px;
+}
+
+.reviews-layout {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 60px 32px;
+}
+
+table {
+  width: 100%;
+  margin: 0 0 60px;
+  border-collapse: collapse;
+  background: transparent;
+  border-radius: 0;
+  overflow: visible;
+  box-shadow: none;
+}
+
+thead tr {
+  border-bottom: 2px solid var(--accent);
+}
+
+th {
+  background: transparent;
+  color: var(--grey);
+  padding: 14px 20px;
+  text-align: left;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  border: none;
+}
+
+td {
+  padding: 18px 20px;
+  color: var(--white);
+  font-size: 15px;
+  border: none;
+  border-bottom: 1px solid var(--border);
+}
+
+tr:hover td {
+  background: var(--accent-dim);
+}
+
+tr:nth-child(even) {
+  background: transparent;
+}
+
+.review-form-wrap {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  padding: 48px;
+  border-radius: var(--radius);
+  max-width: 600px;
+}
+
+.review-form-wrap h3 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 32px;
+  letter-spacing: 3px;
+  color: var(--white);
+  margin-bottom: 32px;
+}
+
+.product-details {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  min-height: calc(100vh - var(--nav-h));
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+.left {
+  position: relative;
+  background: var(--card-bg);
+  overflow: hidden;
+  min-height: 600px;
+}
+
+.main-img {
+  width: 100%;
+  height: 100%;
+  max-height: 80vh;
+  object-fit: cover;
+  border-radius: 0;
+  display: block;
+}
+
+.gallery {
+  position: absolute;
+  bottom: 24px;
+  left: 24px;
+  display: flex;
+  gap: 10px;
+  z-index: 10;
+}
+
+.gallery img {
+  width: 72px;
+  height: 90px;
+  object-fit: cover;
+  border-radius: 2px;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: all var(--transition);
+  opacity: 0.6;
+}
+
+.gallery img:hover {
+  transform: none;
+  opacity: 1;
+  border-color: var(--accent);
+}
+
+.right {
+  padding: 60px 48px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border-left: 1px solid var(--border);
+  overflow-y: auto;
+}
+
+.right h1 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 52px;
+  letter-spacing: 3px;
+  text-align: left;
+  padding: 0;
+  margin-bottom: 8px;
+  line-height: 1;
+}
+
+#price {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 32px;
+  color: var(--accent);
+  font-weight: normal;
+  letter-spacing: 2px;
+  text-align: left;
+  margin-bottom: 16px;
+}
+
+#description {
+  color: var(--grey);
+  font-size: 14px;
+  text-align: left;
+  margin-bottom: 32px;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 32px;
+  line-height: 1.8;
+}
+
+.right h3 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--grey);
+  margin-bottom: 16px;
+}
+
+.sizes {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 32px;
+}
+
+.size {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  border: 1px solid var(--border);
+  cursor: pointer;
+  border-radius: var(--radius);
+  transition: all var(--transition);
+  color: var(--grey);
+  background: transparent;
+}
+
+.size:hover {
+  border-color: var(--white);
+  color: var(--white);
+  background: transparent;
+}
+
+.size.selected {
+  background: var(--accent);
+  color: var(--black);
+  border-color: var(--accent);
+  font-weight: 900;
+}
+
+.right input {
+  width: 100%;
+  padding: 14px 16px;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--white);
+  font-family: 'Barlow', sans-serif;
+  font-size: 15px;
+  outline: none;
+  margin: 6px 0;
+  transition: border-color var(--transition);
+}
+
+.right input:focus {
+  border-color: var(--accent);
+}
+
+.right input::placeholder {
+  color: #444;
+}
+
+.order-btn {
+  width: 100%;
+  margin-top: 20px;
+  padding: 18px;
+  background: var(--accent);
+  color: var(--black);
+  border: none;
+  cursor: pointer;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 20px;
+  letter-spacing: 4px;
+  border-radius: var(--radius);
+  transition: all var(--transition);
+}
+
+.order-btn:hover {
+  background: var(--white);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 40px rgba(232, 255, 0, 0.25);
+}
+
+
+.ticker {
+  background: var(--accent);
+  color: var(--black);
+  padding: 10px 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.ticker-inner {
+  display: inline-block;
+  animation: ticker 20s linear infinite;
+}
+
+.ticker-inner span {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  padding: 0 40px;
+}
+
+@keyframes ticker {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+
+.footer {
+  border-top: 1px solid var(--border);
+  padding: 40px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.footer-logo {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 28px;
+  letter-spacing: 4px;
+  color: var(--accent);
+}
+
+.footer p {
+  color: var(--grey);
+  font-size: 13px;
+  text-align: right;
+}
+
+
+@media (max-width: 768px) {
+  .contact-layout { grid-template-columns: 1fr; }
+  .contact-left { padding: 60px 32px 40px; }
+  .contact-right { padding: 40px 32px 60px; }
+  .product-details { grid-template-columns: 1fr; }
+  .right { padding: 40px 24px; }
+  .right h1 { font-size: 36px; }
+  .products-container { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+  .nav-links { gap: 24px; }
+  .section-header { padding: 40px 24px 24px; }
+  .hero h1 { font-size: 56px; }
+  .review-form-wrap { padding: 32px 24px; }
+}
+.auth-wrapper {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+
+ 
+    .auth-left {
+      background: var(--dark);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 80px 72px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .auth-left::before {
+      content: 'KIT';
+      position: absolute;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 320px;
+      color: rgba(232,255,0,0.03);
+      letter-spacing: 20px;
+      bottom: -40px;
+      left: -20px;
+      pointer-events: none;
+      line-height: 1;
+    }
+
+    .auth-brand {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 14px;
+      letter-spacing: 6px;
+      color: var(--accent);
+      margin-bottom: 60px;
+      display: block;
+      text-decoration: none;
+    }
+
+    .auth-left h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(52px, 6vw, 80px);
+      letter-spacing: 3px;
+      text-align: left;
+      padding: 0;
+      margin: 0 0 20px;
+      line-height: 0.95;
+      animation: fadeUp 0.7s ease both;
+    }
+
+    .auth-left h1 span {
+      color: var(--accent);
+      display: block;
+    }
+
+    .auth-left p {
+      text-align: left;
+      font-size: 15px;
+      color: var(--grey);
+      max-width: 340px;
+      line-height: 1.8;
+      animation: fadeUp 0.7s 0.1s ease both;
+    }
+
+    .auth-perks {
+      margin-top: 60px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      animation: fadeUp 0.7s 0.2s ease both;
+    }
+
+    .auth-perk {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 13px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--grey);
+    }
+
+    .auth-perk::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+
+    /* RIGHT PANEL */
+    .auth-right {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 80px 72px;
+      position: relative;
+    }
+
+    /* TAB SWITCHER */
+    .auth-tabs {
+      display: flex;
+      gap: 0;
+      margin-bottom: 48px;
+      border-bottom: 1px solid var(--border);
+      animation: fadeUp 0.6s ease both;
+    }
+
+    .auth-tab {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--grey);
+      padding: 14px 0;
+      margin-right: 36px;
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      margin-bottom: -1px;
+      transition: all var(--transition);
+      background: none;
+      border-radius: 0;
+      border-left: none;
+      border-right: none;
+      border-top: none;
+      box-shadow: none;
+    }
+
+    .auth-tab:hover {
+      color: var(--white);
+      background: none;
+      transform: none;
+      box-shadow: none;
+    }
+
+    .auth-tab.active {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+      background: none;
+      transform: none;
+      box-shadow: none;
+    }
+
+    
+    .auth-form-panel {
+      display: none;
+      animation: fadeUp 0.4s ease both;
+    }
+
+    .auth-form-panel.active {
+      display: block;
+    }
+
+    .auth-form-panel .form-group {
+      margin-bottom: 20px;
+    }
+
+    .auth-submit {
+      width: 100%;
+      margin-top: 12px;
+      padding: 16px;
+      background: var(--accent);
+      color: var(--black);
+      border: none;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 20px;
+      letter-spacing: 4px;
+      cursor: pointer;
+      border-radius: var(--radius);
+      transition: all var(--transition);
+    }
+
+    .auth-submit:hover {
+      background: var(--white);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 40px rgba(232,255,0,0.25);
+    }
+
+    .auth-switch {
+      margin-top: 24px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--grey);
+      font-family: 'Barlow', sans-serif;
+    }
+
+    .auth-switch a {
+      color: var(--accent);
+      cursor: pointer;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .auth-switch a:hover {
+      text-decoration: underline;
+    }
+
+    /* SUCCESS STATE */
+    .auth-success {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 16px;
+      padding: 40px 0;
+      animation: fadeUp 0.5s ease both;
+    }
+
+    .auth-success.show {
+      display: flex;
+    }
+
+    .success-icon {
+      width: 64px;
+      height: 64px;
+      background: var(--accent);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      color: var(--black);
+      margin-bottom: 8px;
+    }
+
+    .auth-success h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 42px;
+      letter-spacing: 3px;
+      margin: 0;
+    }
+
+    .auth-success p {
+      color: var(--grey);
+      font-size: 15px;
+    }
+
+    /* Password strength meter */
+    .strength-bar {
+      height: 3px;
+      background: var(--border);
+      border-radius: 2px;
+      margin-top: 8px;
+      overflow: hidden;
+    }
+
+    .strength-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 2px;
+      transition: all 0.3s ease;
+    }
+
+    .strength-label {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 11px;
+      letter-spacing: 2px;
+      margin-top: 4px;
+      text-transform: uppercase;
+    }
+
+    @media (max-width: 768px) {
+      .auth-wrapper { grid-template-columns: 1fr; }
+      .auth-left { display: none; }
+      .auth-right { padding: 100px 32px 60px; }
+    }

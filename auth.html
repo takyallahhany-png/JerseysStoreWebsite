@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In — KitStore</title>
+  <link rel="stylesheet" href="newstyles.css">
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="index.html" class="nav-logo">KITSTORE</a>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="reviews.html">Reviews</a>
+    <a href="contact.html">Contact</a>
+  </div>
+</nav>
+
+<div class="auth-wrapper" style="padding-top: var(--nav-h);">
+
+  <!-- LEFT PANEL -->
+  <div class="auth-left">
+    <a href="index.html" class="auth-brand">← KITSTORE</a>
+    <h1>Your Kit.<span>Your Club.</span></h1>
+    <p>Join thousands of football fans who shop authentic jerseys from the world's top clubs.</p>
+    <div class="auth-perks">
+      <div class="auth-perk">Free shipping on orders over $100</div>
+      <div class="auth-perk">Exclusive member-only deals</div>
+      <div class="auth-perk">Track your orders in real-time</div>
+      <div class="auth-perk">Official authentic jerseys only</div>
+    </div>
+  </div>
+
+  <!-- RIGHT PANEL -->
+  <div class="auth-right">
+
+    <!-- TABS -->
+    <div class="auth-tabs">
+      <button class="auth-tab active" id="tab-signin" onclick="switchTab('signin')">Sign In</button>
+      <button class="auth-tab" id="tab-signup" onclick="switchTab('signup')">Create Account</button>
+    </div>
+
+    <!-- SIGN IN FORM -->
+    <div class="auth-form-panel active" id="panel-signin">
+      <div class="form-group">
+        <label for="si-email">Email Address</label>
+        <input type="email" id="si-email" placeholder="you@example.com" oninput="clearErr('si-email-error')">
+        <span class="error" id="si-email-error"></span>
+      </div>
+      <div class="form-group">
+        <label for="si-password">Password</label>
+        <input type="password" id="si-password" placeholder="Your password" oninput="clearErr('si-password-error')">
+        <span class="error" id="si-password-error"></span>
+      </div>
+      <button id="btn-signin" class="auth-submit" onclick="handleSignIn()">Sign In →</button>
+      <p class="auth-switch">Don't have an account? <a onclick="switchTab('signup')">Create one</a></p>
+    </div>
+
+    <!-- SIGN UP FORM -->
+    <div class="auth-form-panel" id="panel-signup">
+      <div class="form-group">
+        <label for="su-name">Full Name</label>
+        <input type="text" id="su-name" placeholder="e.g. Ahmed Hassan" oninput="clearErr('su-name-error')">
+        <span class="error" id="su-name-error"></span>
+      </div>
+      <div class="form-group">
+        <label for="su-email">Email Address</label>
+        <input type="email" id="su-email" placeholder="you@example.com" oninput="clearErr('su-email-error')">
+        <span class="error" id="su-email-error"></span>
+      </div>
+      <div class="form-group">
+        <label for="su-phone">Phone Number</label>
+        <input type="tel" id="su-phone" placeholder="e.g. 01211866465" oninput="clearErr('su-phone-error')">
+        <span class="error" id="su-phone-error"></span>
+      </div>
+      <div class="form-group">
+        <label for="su-password">Password</label>
+        <input type="password" id="su-password" placeholder="Min. 6 characters" oninput="checkStrength(); clearErr('su-password-error')">
+        <div class="strength-bar"><div class="strength-fill" id="strength-fill"></div></div>
+        <span class="strength-label" id="strength-label" style="color: var(--grey);"></span>
+        <span class="error" id="su-password-error"></span>
+      </div>
+      <div class="form-group">
+        <label for="su-confirm">Confirm Password</label>
+        <input type="password" id="su-confirm" placeholder="Repeat your password" oninput="clearErr('su-confirm-error')">
+        <span class="error" id="su-confirm-error"></span>
+      </div>
+      <button id="btn-signup" class="auth-submit" onclick="handleSignUp()">Create Account →</button>
+      <p class="auth-switch">Already have an account? <a onclick="switchTab('signin')">Sign in</a></p>
+    </div>
+
+    <!-- SUCCESS STATE -->
+    <div class="auth-success" id="auth-success">
+      <div class="success-icon">✓</div>
+      <h2 id="success-heading">Welcome Back!</h2>
+      <p id="success-message">Redirecting you to the store…</p>
+    </div>
+
+  </div>
+</div>
+<script src="newscript.js"></script>
+</body>
+</html>

@@ -1,0 +1,148 @@
+{
+  "users": [
+    {
+      "name": "Taky Allah Hany",
+      "email": "takyhany4@gmail.com",
+      "phone": "01211866465",
+      "password": "123456",
+      "createdAt": "2026-05-12T19:51:43.582Z",
+      "id": "ZGFmunqSD-s"
+    },
+    {
+      "name": "Taky Hany",
+      "email": "takyhany7@gmail.com",
+      "phone": "0121 186 6465",
+      "password": "فسث123",
+      "createdAt": "2026-05-12T19:58:04.838Z",
+      "id": "YTUN6EtM2nY"
+    },
+    {
+      "name": "AHMED",
+      "email": "ahmed@gmail.com",
+      "phone": "takyhany4@gmail.com",
+      "password": "TSE666##",
+      "createdAt": "2026-05-12T23:08:46.903Z",
+      "id": "uI8A4dUC7cM"
+    }
+  ],
+  "reviews": [
+    {
+      "customerName": "Taky",
+      "productName": "Barcelona shirt",
+      "review": "10/10",
+      "id": "ph1j0t-7nwQ"
+    },
+    {
+      "customerName": "real",
+      "productName": "Real Madrid Shirt",
+      "review": "a very very very elegant shirt high quality",
+      "id": "Ca3fy7r9DVo"
+    },
+    {
+      "customerName": "Taky",
+      "productName": "Real Madrid Shirt",
+      "review": "a very very very elegant shirt high quality",
+      "id": "sXGb5rRHn8o"
+    },
+    {
+      "customerName": "Taky",
+      "productName": "Real Madrid Shirt",
+      "review": "lal",
+      "id": "7yvkqZv-p84"
+    },
+    {
+      "customerName": "zsc",
+      "productName": "ak",
+      "review": "10/10",
+      "id": "nith1GvxpWI"
+    },
+    {
+      "customerName": "taky allah hany",
+      "productName": "Barcelona shirt",
+      "review": "a very very very elegant shirt high quality",
+      "id": "d0KofXaPXK0"
+    },
+    {
+      "customerName": "AHMED HASSAN",
+      "productName": "EGYPT",
+      "review": "PERFECT MATERIAL",
+      "id": "1FLULDG60TU"
+    },
+    {
+      "customerName": "AHMED HASSAN",
+      "productName": "Barcelona shirt",
+      "review": "PERFECT MATERIAL",
+      "id": "yPGaJwHunGU"
+    },
+    {
+      "customerName": "Taky",
+      "productName": "Real Madrid Shirt",
+      "review": "10/10",
+      "id": "lBG-eOUPUx0"
+    },
+    {
+      "customerName": "takyhany",
+      "productName": "chelsea",
+      "review": "9/10",
+      "id": "cHe5KwfMKDg"
+    }
+  ],
+  "orders": [
+    {
+      "productId": "2",
+      "productName": "Real Madrid Third",
+      "price": "$50",
+      "size": "M",
+      "customerName": "Taky Allah Hany",
+      "address": "4th district",
+      "phone": "01211866465",
+      "date": "2026-05-03T12:26:13.269Z",
+      "id": "AmbOwsBwVu8"
+    },
+    {
+      "productId": "2",
+      "productName": "BARCELONA AWAY",
+      "price": "$50",
+      "size": "M",
+      "customerName": "Taky Hany",
+      "address": "El motamayez abdalla el nadeem",
+      "phone": "0121 186 6465",
+      "date": "2026-05-03T14:22:53.407Z",
+      "id": "l4677Bd69E0"
+    },
+    {
+      "productId": "1",
+      "productName": "Real Madrid Third",
+      "price": "$50",
+      "size": "XL",
+      "customerName": "Taky Allah Hany",
+      "address": "4th district",
+      "phone": "01211866465",
+      "date": "2026-05-03T17:32:01.693Z",
+      "id": "13ozstjLShU"
+    },
+    {
+      "productId": "3",
+      "productName": "INTERMILLAN HOME",
+      "price": "$50",
+      "size": "M",
+      "customerName": "Taky Allah Hany",
+      "address": "4th district",
+      "phone": "01211866465",
+      "date": "2026-05-12T19:53:11.368Z",
+      "id": "Z6RD0Na1V1A"
+    },
+    {
+      "productId": "3",
+      "productName": "INTERMILLAN HOME",
+      "price": "$50",
+      "size": "M",
+      "customerName": "TAKI",
+      "address": "6th of October city,4th district",
+      "phone": "takyhany4@gmail.com",
+      "date": "2026-05-12T23:09:04.397Z",
+      "id": "NC1IGJw-zx4"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}
